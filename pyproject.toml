@@ -1,0 +1,61 @@
+[project]
+name = "using-asyncio-python-examples"
+dynamic = ["version"]
+description = "Independent implementation of the examples discussed in the book 'Using Asyncio in Python' by Caleb Hattingh (O'Reilly, 2020)."
+requires-python = ">=3.12,<3.16"
+readme = "README.md"
+authors = [ {name="Marco Arrigoni", email="marco.arrigoni@outlook.de"} ]
+license = "Apache-2.0"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3 :: Only",
+]
+dependencies = [
+    "psutil",
+	]
+
+[dependency-groups]
+sca = [
+    "ruff>=0.15.0",
+	"mypy>=2.0.0",
+	"types-psutil",
+	"pre-commit>=4.5.0"
+	]
+tests = [
+    "pytest>=9.0.0",
+	"pytest-asyncio>=1.5.0",
+	"coverage"
+	]
+dev = [
+    {include-group = "sca"},
+	{include-group = "tests"}
+	]
+
+[build-system]
+requires = ["hatchling", "uv-dynamic-versioning"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/using_asyncio_python_examples"]
+
+[tool.hatch.version]
+source = "uv-dynamic-versioning"
+
+[tool.uv-dynamic-versioning]
+style = "pep440"
+pattern = "default"
+
+[tool.hatch.envs.default]
+platforms = ["linux", "macos"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C90"]
+
+[tool.mypy]
+strict = true
+warn_return_any = true
